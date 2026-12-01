@@ -1,0 +1,1 @@
+@yield('footer', '&copy; 2026')

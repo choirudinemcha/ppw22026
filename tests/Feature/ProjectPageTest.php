@@ -1,0 +1,40 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\WithFaker;
+use Tests\TestCase;
+use App\Models\Project;
+// use App\Models\Profile;
+
+class ProjectPageTest extends TestCase
+{
+    /**
+     * A basic feature test example.
+     */
+    use RefreshDatabase;
+
+    public function test_projects_page_lists_published_project(): void
+    {
+        Project::factory()->create(['name' => 'Project Terbit Uji']);
+
+        $this->get('/projects')
+            ->assertOk()
+            ->assertSee('Project Terbit Uji');
+    }
+
+    public function test_project_detail_opens_by_slug(): void
+    {
+        $project = Project::factory()->create(['name' => 'Project Detail Uji']);
+
+        $this->get('/projects/' . $project->slug)
+            ->assertOk()->assertSee('Project Detail Uji');
+    }
+
+    public function test_unknown_project_slug_returns_404(): void
+    {
+        $this->get('/projects/slug-yang-tidak-ada')->assertNotFound();
+    }
+
+}
